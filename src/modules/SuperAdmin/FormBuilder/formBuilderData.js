@@ -1,0 +1,150 @@
+export const FIELD_TYPES = [
+  { type: 'text',           label: 'Text',            icon: 'TextFieldsIcon' },
+  { type: 'number',         label: 'Number',          icon: 'NumbersIcon' },
+  { type: 'dropdown',       label: 'Dropdown',        icon: 'ArrowDropDownCircleIcon' },
+  { type: 'checkbox',       label: 'Checkbox',        icon: 'CheckBoxIcon' },
+  { type: 'radio',          label: 'Radio',           icon: 'RadioButtonCheckedIcon' },
+  { type: 'date',           label: 'Date',            icon: 'DateRangeIcon' },
+  { type: 'file',           label: 'File Upload',     icon: 'UploadFileIcon' },
+  { type: 'image',          label: 'Image Capture',   icon: 'CameraAltIcon' },
+  { type: 'geo',            label: 'Geo Location',    icon: 'LocationOnIcon' },
+  { type: 'signature',      label: 'Signature',       icon: 'DrawIcon' },
+  { type: 'table',          label: 'Table / Grid',    icon: 'TableChartIcon' },
+  { type: 'heading',        label: 'Section Heading', icon: 'TitleIcon' },
+  { type: 'conditional',    label: 'Conditional Field', icon: 'AccountTreeIcon' },
+];
+
+export const ASSIGNABLE_MODULES = [
+  'FI Module', 'FCU Module', 'PD Module', 'Legal Module', 'Valuation Module',
+  'Onboarding Module', 'Payout Module',
+];
+
+export const ASSIGNABLE_STAKEHOLDERS = [
+  'Agent', 'Agency Manager', 'Bank Manager', 'Bank Admin', 'Super Admin',
+];
+
+export const ASSIGNABLE_PRODUCTS = [
+  'Home Loan', 'LAP', 'Business Loan', 'Personal Loan', 'Any',
+];
+
+export const WORKFLOW_STAGES = [
+  'Case Initiation', 'Field Visit', 'Document Upload', 'QC Review',
+  'Bank Approval', 'Disbursal', 'Onboarding', 'Payout Calculation',
+];
+
+export const FORM_STATUS_META = {
+  Draft:      { bg: '#f1f5f9', color: '#475569', border: '#e2e8f0' },
+  Published:  { bg: '#ecfdf5', color: '#065f46', border: '#6ee7b7' },
+  Unpublished:{ bg: '#fff7ed', color: '#9a3412', border: '#fdba74' },
+  Archived:   { bg: '#fdf4ff', color: '#6b21a8', border: '#e9d5ff' },
+};
+
+export const formList = [
+  {
+    id: 'FORM-001',
+    name: 'FI Site Visit Report',
+    description: 'Field investigation report for residential/commercial properties',
+    version: 'v3.0',
+    status: 'Published',
+    assignedModules: ['FI Module'],
+    assignedStakeholders: ['Agent'],
+    assignedProducts: ['Home Loan', 'LAP'],
+    workflowStages: ['Field Visit'],
+    createdBy: 'Super Admin',
+    createdOn: '2026-04-01',
+    publishedOn: '2026-04-05',
+    totalFields: 18,
+    submissions: 412,
+    versions: [
+      { version: 'v1.0', publishedOn: '2026-01-10', status: 'Archived' },
+      { version: 'v2.0', publishedOn: '2026-02-15', status: 'Archived' },
+      { version: 'v3.0', publishedOn: '2026-04-05', status: 'Published' },
+    ],
+    fields: [
+      { id: 'f1', type: 'heading', label: 'Applicant Details', required: false },
+      { id: 'f2', type: 'text', label: 'Applicant Name', required: true, placeholder: 'Enter full name' },
+      { id: 'f3', type: 'text', label: 'Property Address', required: true, placeholder: 'Full address' },
+      { id: 'f4', type: 'dropdown', label: 'Property Type', required: true, options: ['Residential', 'Commercial', 'Plot'] },
+      { id: 'f5', type: 'number', label: 'Built-up Area (sq ft)', required: true },
+      { id: 'f6', type: 'radio', label: 'Property Ownership', required: true, options: ['Owner', 'Rented', 'Disputed'] },
+      { id: 'f7', type: 'heading', label: 'Verification Details', required: false },
+      { id: 'f8', type: 'date', label: 'Visit Date', required: true },
+      { id: 'f9', type: 'geo', label: 'Site Coordinates', required: true },
+      { id: 'f10', type: 'image', label: 'Site Photographs', required: true },
+      { id: 'f11', type: 'checkbox', label: 'Documents Verified', required: true, options: ['Sale Deed', 'Property Tax', 'Electricity Bill', 'Khata'] },
+      { id: 'f12', type: 'text', label: 'Agent Remarks', required: false, placeholder: 'Observations...' },
+      { id: 'f13', type: 'signature', label: 'Agent Signature', required: true },
+    ],
+  },
+  {
+    id: 'FORM-002',
+    name: 'FCU Financial Verification',
+    description: 'Financial credit unit document verification form',
+    version: 'v2.1',
+    status: 'Published',
+    assignedModules: ['FCU Module'],
+    assignedStakeholders: ['Agent', 'Agency Manager'],
+    assignedProducts: ['Home Loan', 'LAP', 'Business Loan'],
+    workflowStages: ['Document Upload', 'QC Review'],
+    createdBy: 'Super Admin',
+    createdOn: '2026-03-10',
+    publishedOn: '2026-03-15',
+    totalFields: 14,
+    submissions: 289,
+    versions: [
+      { version: 'v1.0', publishedOn: '2026-01-20', status: 'Archived' },
+      { version: 'v2.0', publishedOn: '2026-02-28', status: 'Archived' },
+      { version: 'v2.1', publishedOn: '2026-03-15', status: 'Published' },
+    ],
+    fields: [
+      { id: 'f1', type: 'heading', label: 'Borrower Financial Info', required: false },
+      { id: 'f2', type: 'text', label: 'Borrower Name', required: true },
+      { id: 'f3', type: 'number', label: 'Annual Income (₹)', required: true },
+      { id: 'f4', type: 'dropdown', label: 'Employment Type', required: true, options: ['Salaried', 'Self-Employed', 'Business'] },
+      { id: 'f5', type: 'file', label: 'ITR Documents (3 Years)', required: true },
+      { id: 'f6', type: 'file', label: 'Bank Statements (6 Months)', required: true },
+      { id: 'f7', type: 'checkbox', label: 'Verification Checklist', required: true, options: ['ITR Verified', 'Bank Statement Verified', 'Salary Slip Verified'] },
+      { id: 'f8', type: 'text', label: 'FCU Agent Remarks', required: false },
+      { id: 'f9', type: 'signature', label: 'FCU Agent Signature', required: true },
+    ],
+  },
+  {
+    id: 'FORM-003',
+    name: 'Agency Onboarding Form',
+    description: 'Complete onboarding form for new agency registration',
+    version: 'v1.5',
+    status: 'Published',
+    assignedModules: ['Onboarding Module'],
+    assignedStakeholders: ['Super Admin', 'Bank Admin'],
+    assignedProducts: ['Any'],
+    workflowStages: ['Onboarding'],
+    createdBy: 'Super Admin',
+    createdOn: '2026-02-01',
+    publishedOn: '2026-02-10',
+    totalFields: 22,
+    submissions: 73,
+    versions: [
+      { version: 'v1.0', publishedOn: '2026-02-10', status: 'Archived' },
+      { version: 'v1.5', publishedOn: '2026-03-20', status: 'Published' },
+    ],
+    fields: [],
+  },
+  {
+    id: 'FORM-004',
+    name: 'PD Discussion Report',
+    description: 'Personal discussion report for borrower interviews',
+    version: 'v1.0',
+    status: 'Draft',
+    assignedModules: ['PD Module'],
+    assignedStakeholders: ['Agent'],
+    assignedProducts: ['Personal Loan', 'Business Loan'],
+    workflowStages: ['Case Initiation'],
+    createdBy: 'Super Admin',
+    createdOn: '2026-05-20',
+    publishedOn: null,
+    totalFields: 10,
+    submissions: 0,
+    versions: [{ version: 'v1.0', publishedOn: null, status: 'Draft' }],
+    fields: [],
+  },
+];

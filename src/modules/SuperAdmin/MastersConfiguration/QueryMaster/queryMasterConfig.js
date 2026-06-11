@@ -1,0 +1,21 @@
+export const queryMasterConfig = {
+  entityName: 'Query Type',
+  fields: [
+    { name: 'code',       label: 'Query Code',        type: 'text',   required: true, disabledOnEdit: true },
+    { name: 'name',       label: 'Query Name',        type: 'text',   required: true },
+    { name: 'category',   label: 'Query Category',    type: 'select', required: true,
+      options: ['Document Missing','Customer Not Reachable','Address Mismatch','Bank Clarification','Technical Issue','QC Rework','Fraud Concern','Legal Clarification','Valuation Clarification'] },
+    { name: 'module',     label: 'Applicable Module', type: 'select', required: true,
+      options: ['All','FI','FCU','PD','Legal','Valuation'] },
+    { name: 'priority',   label: 'Default Priority',  type: 'select', required: true,
+      options: ['Low','Medium','High','Critical'] },
+    { name: 'sla',        label: 'Default SLA',       type: 'select', required: true,
+      options: ['4 Hours','8 Hours','12 Hours','24 Hours','48 Hours','72 Hours','96 Hours'] },
+    { name: 'escalation', label: 'Escalation Required', type: 'select', required: true,
+      options: ['Yes','No'] },
+    { name: 'attachment', label: 'Attachment Required', type: 'select', required: true,
+      options: ['Required','Optional','Not Allowed'] },
+    { name: 'status',     label: 'Status',            type: 'select', required: true,
+      options: ['Active','Inactive'], defaultValue: 'Active' },
+  ],
+};
